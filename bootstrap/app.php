@@ -15,6 +15,10 @@ return Application::configure(basePath: dirname(__DIR__))
             'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
             'admin' => \App\Http\Middleware\IsAdmin::class,
         ]);
+
+        // Sin sesión, las rutas protegidas vuelven a la portada (donde está el login)
+        // en vez de buscar la ruta "login", que no existe y daba error 500.
+        $middleware->redirectGuestsTo(fn () => route('home'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

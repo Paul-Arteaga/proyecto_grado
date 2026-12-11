@@ -1,61 +1,111 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Renta Cars · Sistema web de arriendo de vehículos
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+[![Pruebas](https://github.com/Paul-Arteaga/proyecto_grado/actions/workflows/tests.yml/badge.svg)](https://github.com/Paul-Arteaga/proyecto_grado/actions/workflows/tests.yml)
+![Laravel 12](https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white)
+![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind-CSS-06B6D4?logo=tailwindcss&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white)
 
-## About Laravel
+**ES** · Sistema web para una empresa de arriendo de autos: flota y disponibilidad, reservas con aprobación, pagos por QR, contratos, devoluciones, mantenimiento, accesorios, clientes, roles y permisos. Es mi **proyecto de grado de Ingeniería de Sistemas**.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**EN** · Web system for a car rental company: fleet and availability, reservations with approval, QR payments, contracts, returns, maintenance, add-ons, customers, roles and permissions. It is my **Systems Engineering degree project**.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+<p align="center"><img src="docs/capturas/03-disponibilidad-flota.png" width="85%" alt="Disponibilidad de la flota"></p>
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Español
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### El problema
+La empresa llevaba reservas, contratos, pagos y disponibilidad a mano. Eso causaba información perdida, demoras para responder a clientes y poco control de la flota. Este sistema junta todo en un solo lugar.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### Qué hace
+| Módulo | Qué permite |
+|---|---|
+| **Disponibilidad** | Buscar autos por fechas, categoría y transmisión; bloquear un auto o mandarlo a mantenimiento |
+| **Reservas** | El cliente solicita, el personal aprueba o rechaza; bloqueo temporal mientras se completa la reserva para que nadie tome el mismo auto |
+| **Pagos** | Pago por QR configurable (vehículo y accesorios) y carga del comprobante |
+| **Documentos** | Carnet y licencia (anverso y reverso) con fecha de vencimiento |
+| **Contratos** | Contrato PDF/Word que el cliente acepta antes de reservar |
+| **Devoluciones** | Registro de kilometraje de retorno, estado del vehículo y de los accesorios |
+| **Mantenimiento** | Control por kilometraje, checklist y cierre del mantenimiento |
+| **Accesorios** | GPS, silla de bebé, conductor adicional, con stock |
+| **Notificaciones** | Avisos de cambios de estado de cada reserva |
+| **Usuarios y roles** | Administrador, recepcionista, área de mantenimiento y cliente, con permisos por módulo |
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Reglas de negocio
+- Un auto no se puede reservar dos veces en fechas que se cruzan.
+- Un auto en mantenimiento o bloqueado no aparece disponible.
+- Mientras un cliente completa su reserva, el auto queda bloqueado por unos minutos.
+- Solo el administrador configura pagos, contratos y roles.
 
-## Laravel Sponsors
+### Tecnología
+Laravel 12 (PHP 8.2+), Eloquent, Blade, Tailwind CSS, MySQL 8 (SQLite para desarrollo y pruebas), Docker Compose con Nginx y PHP-FPM, PHPUnit. Diseño con metodología ICONIX (UML) y arquitectura MVC.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Probarlo en tu computador
+Necesitas PHP 8.2+ y Composer.
+```bash
+git clone https://github.com/Paul-Arteaga/proyecto_grado.git
+cd proyecto_grado
+composer install
+cp .env.example .env          # usa SQLite por defecto
+php artisan key:generate
+touch database/database.sqlite
+php artisan migrate --seed
+php artisan db:seed --class=DemoSeeder   # flota, reservas y devoluciones de ejemplo
+php artisan storage:link
+php artisan serve
+```
+Abre http://127.0.0.1:8000 y entra con:
 
-### Premium Partners
+| Usuario | Contraseña | Rol |
+|---|---|---|
+| `admin` | `admin123` | Administrador |
+| `recepcionista` | `123456` | Recepcionista |
+| `mantenimiento` | `123456` | Área de mantenimiento |
+| `usuario1` | `123456` | Cliente |
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+**Con Docker (MySQL):** `docker compose up -d --build` y abre http://localhost:8081 (cambia `DB_CONNECTION=mysql` y los datos de MySQL en `.env`).
 
-## Contributing
+### Pruebas
+```bash
+php artisan test
+```
+Revisan el login, que las rutas privadas pidan sesión y que cada módulo cargue con datos. Corren solas en GitHub Actions en cada cambio.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Capturas
+| | |
+|---|---|
+| ![Login](docs/capturas/01-inicio-login.png) Inicio y login | ![Panel](docs/capturas/02-panel.png) Panel y ofertas |
+| ![Reservas](docs/capturas/04-reservas.png) Reservas | ![Devoluciones](docs/capturas/05-devoluciones.png) Devoluciones |
+| ![Mantenimiento](docs/capturas/06-mantenimiento.png) Mantenimiento | ![Accesorios](docs/capturas/09-accesorios.png) Accesorios |
+| ![Roles](docs/capturas/11-roles.png) Roles y permisos | ![Pagos](docs/capturas/13-pagos.png) Configuración de pagos |
 
-## Code of Conduct
+Las imágenes de autos y los datos son de ejemplo.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## English
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### What it does
+- **Availability:** search cars by dates, category and transmission; block a car or send it to maintenance.
+- **Reservations:** the customer requests, staff approve or reject; a temporary hold keeps two people from booking the same car.
+- **Payments:** configurable QR payment and upload of the receipt. **Documents:** ID and driver's license with expiry date.
+- **Contracts, returns and maintenance:** contract the customer accepts, return check-in with mileage and condition, mileage-based maintenance with a checklist.
+- **Add-ons, notifications, users and roles:** admin, front desk, maintenance and customer, with permissions per module.
 
-## License
+### Stack
+Laravel 12 (PHP 8.2+), Blade, Tailwind CSS, MySQL 8 (SQLite for development and tests), Docker Compose (Nginx + PHP-FPM), PHPUnit. Designed with ICONIX (UML) and MVC.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Run it
+```bash
+composer install && cp .env.example .env && php artisan key:generate
+touch database/database.sqlite && php artisan migrate --seed
+php artisan db:seed --class=DemoSeeder && php artisan storage:link && php artisan serve
+```
+Log in at http://127.0.0.1:8000 with `admin` / `admin123`. Run the tests with `php artisan test`.
+
+---
+
+**Autor / Author:** Paul Arteaga · Ingeniería de Sistemas
